@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { extraQuizQuestions } from "../data/lessonPractice.js";
 
 const questions = [
   {
@@ -19,7 +20,8 @@ const questions = [
     options: ["let", "style", "html", "body"],
     answer: "let",
     explanation: "The let keyword declares a block-scoped variable."
-  }
+  },
+  ...extraQuizQuestions,
 ];
 
 export default function QuickQuiz() {
@@ -49,7 +51,7 @@ export default function QuickQuiz() {
 
   return (
     <div className="quiz-card">
-      <h2>Test Your Coding Knowledge</h2>
+      <h2>Web Development Challenge</h2>
 
       {finished ? (
         <>
@@ -69,8 +71,8 @@ export default function QuickQuiz() {
         </>
       ) : (
         <>
-          <p>
-            Question {current + 1} of {questions.length}
+          <p aria-live="polite">
+            Question {current + 1} of {questions.length} · Score {score}
           </p>
 
           <h3>{q.question}</h3>

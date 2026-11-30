@@ -36,5 +36,6 @@ npm.cmd run preview
 - The endpoint has a basic in-memory per-IP request limit. Because Vercel can run multiple function instances, this is not a global usage quota; enable platform-level rate limiting or a shared rate-limit service before expecting significant public traffic.
 - For Vercel, import the GitHub repository and set **Root Directory** to `web-development-learning`, with the production branch set to `main`. Add `OPENAI_API_KEY` and `OPENAI_MODEL` in the Vercel project's Environment Variables for the environments you want to use, then redeploy. Choose a model ID currently available to your API account. The Vercel config also enables direct links to React Router pages.
 - To test the API locally, use Vercel CLI from `web-development-learning` with `vercel dev` after adding private values to a local `.env` file. Never commit `.env`; restart the local server after changing it.
-- The Learn page includes short notes, examples, and links to official documentation for HTML, CSS, JavaScript, React, and browser/project tools.
+- The Learn page includes guided lessons, practical tasks, course-specific knowledge checks, a 10-question mixed quiz, and saved lesson/quiz progress across all learning paths.
+- Lesson completion and course-check progress are saved in the current browser. Draft answers in lesson task text boxes are not saved.
 - Replace the sample contact email/phone in `src/pages/Contact.jsx` with your actual contact details.
