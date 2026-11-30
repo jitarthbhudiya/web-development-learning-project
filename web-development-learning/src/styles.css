@@ -184,3 +184,29 @@
   opacity: .5;
   cursor: not-allowed;
 }
+
+.hero-copy>*{animation:home-copy-enter .7s cubic-bezier(.2,.7,.25,1) both}
+.hero-copy>.hero-kicker{animation-delay:.08s}
+.hero-copy>h1{animation-delay:.2s}
+.hero-copy>.hero-lead{animation-delay:.34s}
+.hero-copy>.hero-actions{animation-delay:.48s}
+.hero-copy>.hero-proof{animation-delay:.62s}
+.hero-visual .editor-top>b{animation:editor-live-pulse 2.4s ease-in-out infinite}
+.hero-actions .btn-primary-custom{position:relative;overflow:hidden}
+.hero-actions .btn-primary-custom::after{position:absolute;inset:-40% auto -40% -55%;width:35%;background:linear-gradient(90deg,transparent,#ffffff70,transparent);content:"";transform:skewX(-20deg)}
+.hero-actions .btn-primary-custom:hover::after{animation:home-button-shine .8s ease-out}
+.topic-learning-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.topic-learning-card:hover .topic-icon{animation:home-icon-pop .45s ease}
+.topic-start-link span{display:inline-block;transition:transform .2s ease}
+.topic-start-link:hover span{transform:translateX(5px)}
+.stats-grid>div strong{transition:transform .25s ease,color .25s ease}
+.stats-grid>div:hover strong{transform:scale(1.12);color:#b4e8ff}
+.learning-roadmap article{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.learning-roadmap article:hover{transform:translateY(-5px);border-color:#b9deef;box-shadow:0 12px 28px #102a4310}
+.learning-roadmap article>span{transition:transform .25s ease,background .25s ease}
+.learning-roadmap article:hover>span{transform:rotate(-8deg) scale(1.08);background:#d7effc}
+@keyframes home-copy-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes editor-live-pulse{0%,100%{opacity:1;text-shadow:0 0 0 #73d7a7}50%{opacity:.65;text-shadow:0 0 10px #73d7a7}}
+@keyframes home-button-shine{to{left:130%}}
+@keyframes home-icon-pop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.12) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*,.hero-visual .editor-top>b{animation:none!important;opacity:1;transform:none;text-shadow:none}.hero-actions .btn-primary-custom::after{display:none}.topic-learning-card,.topic-start-link span,.stats-grid>div strong,.learning-roadmap article,.learning-roadmap article>span{transition:none!important}.topic-learning-card:hover .topic-icon,.stats-grid>div:hover strong,.learning-roadmap article:hover,.learning-roadmap article:hover>span,.topic-start-link:hover span{animation:none!important;transform:none}}
