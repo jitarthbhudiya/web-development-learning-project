@@ -28,6 +28,44 @@
 .ai-answer-heading h2{margin:0;color:var(--navy);font:800 20px Manrope}
 .ai-answer-content{margin:20px 0 0;color:#526d82;font:13px/1.8 'DM Sans';white-space:pre-wrap;overflow-wrap:anywhere}
 .ai-privacy-note{max-width:850px;margin:14px 0 0;color:#829ab1;font-size:11px;line-height:1.7}
+
+.fix-progress-panel{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:18px 20px;margin:26px 0 24px;border:1px solid #dcebf4;border-radius:11px;background:#f5faff}
+.fix-progress-panel>div:first-child strong,.fix-progress-panel>div:first-child span{display:block}
+.fix-progress-panel>div:first-child strong{color:var(--navy);font:700 12px Manrope}
+.fix-progress-panel>div:first-child span{margin-top:4px;color:#829ab1;font-size:10px}
+.fix-progress-controls{display:flex;align-items:center;gap:14px;min-width:220px}
+.fix-guide-filters select{min-width:220px;border:1px solid #dce6ee;border-radius:8px;padding:0 13px;color:#486581;font:12px 'DM Sans';background:#fff}
+.guide-option:focus-visible,.guide-answer input:focus-visible,.guided-step-card button:focus-visible{outline:3px solid #2788bf;outline-offset:2px}
+.guide-cause,.guide-fix{margin:16px 0;padding:13px 15px;border-radius:8px;background:#f5f9fc}
+.guide-cause strong,.guide-fix strong{color:var(--navy);font:700 11px Manrope}
+.guide-cause p,.guide-fix p{margin:5px 0 0;color:#526d82;font-size:11px;line-height:1.7}
+.guide-fix{background:#f0faf5;border:1px solid #d9f1e4}
+.guide-step-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:24px}
+.guide-step-heading h3{margin:0 0 4px}
+.guide-step-heading>div:first-child span{color:#829ab1;font-size:10px}
+.guide-step-progress{width:160px;height:6px;overflow:hidden;border-radius:8px;background:#e3edf3}
+.guide-step-progress span{display:block;height:100%;border-radius:inherit;background:#2585bd;transition:width .2s ease}
+.guided-step-card{display:grid;grid-template-columns:38px 1fr;gap:13px;align-items:start;margin-top:14px;padding:18px;border:1px solid #dcebf4;border-radius:10px;background:#f8fcff}
+.guided-step-card.complete{border-color:#ccebd9;background:#f3fbf6}
+.guided-step-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4f4fc;color:#247cae;font:800 10px monospace}
+.guided-step-card.complete .guided-step-number{background:#dcf3e5;color:#24875d}
+.guided-step-card p{grid-column:2;margin:0;color:#425d72;font-size:12px;line-height:1.75}
+.guided-step-card .lesson-complete-button{grid-column:2;justify-self:start}
+.fix-step-actions{margin-bottom:20px}
+.guide-knowledge-check{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.guide-knowledge-check h3{margin:9px 0 15px}
+.guide-knowledge-check fieldset{display:grid;gap:9px;margin:0;padding:0;border:0}
+.guide-answer{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid #e4edf3;border-radius:7px;color:#526d82;font-size:11px;line-height:1.6;cursor:pointer}
+.guide-answer:has(input:checked){border-color:#9acde5;background:#f3faff}
+.guide-answer input{margin-top:2px;accent-color:#197bb4}
+.guide-check-hint{margin:12px 0 0;color:#829ab1;font-size:10px}
+.guide-check-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.guide-check-actions .btn-primary-custom{padding:10px 13px;font-size:11px;cursor:pointer}
+.guide-check-actions .btn-primary-custom:disabled{opacity:.5;cursor:not-allowed}
+.guide-check-feedback{font-size:11px;line-height:1.6}
+.guide-check-feedback.correct{color:#24875d}
+.guide-check-feedback.incorrect{color:#a33b35}
+@media(max-width:767px){.fix-progress-panel{align-items:flex-start;flex-direction:column}.fix-progress-controls{width:100%;min-width:0}.fix-guide-filters select{min-height:46px}.guide-step-heading{align-items:flex-start;flex-direction:column}.guide-step-progress{width:100%}.guided-step-card{padding:14px}.guide-knowledge-check{padding:15px}}
 @media(max-width:767px){.ai-helper-form{padding:19px}.ai-helper-fields{grid-template-columns:1fr;gap:0}.ai-answer{padding:18px}.ai-answer-heading{align-items:flex-start;flex-direction:column}}
 
 .course-module.module-selected{border-color:#2788bf;background:#f3faff;box-shadow:0 0 0 2px #2788bf18}
