@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import CodeExample from "../components/CodeExample.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { learningTopics } from "../data/learning.js";
@@ -19,6 +19,7 @@ export default function Learn() {
   const [lessonAnswers, setLessonAnswers] = useState({});
   const [storageReady, setStorageReady] = useState(false);
   const [storageWarning, setStorageWarning] = useState("");
+  const selectedCourseRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -41,6 +42,12 @@ export default function Learn() {
       setStorageWarning("Progress could not be saved in this browser. Your current checklist remains available until you leave this page.");
     }
   }, [completedLessons, storageReady]);
+
+  useEffect(() => {
+    if (selectedId) {
+      selectedCourseRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [selectedId]);
 
   const filteredTopics = useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -125,14 +132,14 @@ export default function Learn() {
             <p>{topic.summary}</p>
             <div className="course-meta"><span>{topic.level}</span><span>{topic.duration}</span></div>
             <div className="course-card-progress"><span>{activitiesDone}/{activityTotal} activities</span><div className="progress-track"><span style={{ width: `${percent}%` }} /></div></div>
-            <button type="button" className="course-open-button" aria-expanded={selectedId === topic.id} onClick={() => openCourse(topic.id)}>
-              {selectedId === topic.id ? "Close course" : done > 0 ? "Continue course" : "View course"} <span aria-hidden="true">{selectedId === topic.id ? "↑" : "→"}</span>
+            <button type="button" className="course-open-button" aria-expanded={selectedId === topic.id} aria-controls="course-detail" onClick={() => openCourse(topic.id)}>
+              {selectedId === topic.id ? "Close course" : activitiesDone > 0 ? "Continue learning" : "Start learning"} <span aria-hidden="true">{selectedId === topic.id ? "↑" : "→"}</span>
             </button>
           </article>;
         })}
       </div> : <div className="empty-state"><h3>No matching courses</h3><p>Try a different search term or learning path.</p><button className="btn-primary-custom" type="button" onClick={() => { setQuery(""); setTrack("All topics"); }}>Show all courses</button></div>}
 
-      {selected && <article className="course-detail" aria-live="polite">
+      {selected && <article className="course-detail" id="course-detail" ref={selectedCourseRef} aria-live="polite">
         <div className="course-detail-heading"><div><div className="category-pill">{selected.track} · {selected.level}</div><h2>{selected.title}</h2><p>{selected.summary}</p></div><button type="button" className="course-close" aria-label="Close course details" onClick={() => setSelectedId(null)}>×</button></div>
         <div className="course-detail-columns">
           <div>

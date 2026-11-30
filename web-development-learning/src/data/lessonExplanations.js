@@ -25,4 +25,61 @@ export const lessonExplanations = {
     "State stores values that change as people use a page. Update it with the setter and create new arrays or objects instead of mutating the existing value.",
     "Effects synchronize a component with an external system, such as a network request. Include the values an effect uses and handle loading, errors, and cleanup where needed.",
   ],
+  tools: [
+    "The Elements inspector shows the live document tree. Select an element to inspect its attributes, accessible information, and the styles that currently apply to it.",
+    "The Console reports JavaScript errors and warnings. Expand the first useful error, follow its source link, and use a breakpoint or log to inspect the values involved.",
+    "The Network panel records requests made by a page. Check each request's status, timing, and response to distinguish a server issue from a missing file or browser problem.",
+    "A package.json file describes a project's scripts and dependencies. Run npm commands from the directory containing that file, then use the local development server to view changes.",
+  ],
+  accessibility: [
+    "HTML landmarks such as header, nav, main, and footer describe page regions. Use real buttons, links, and headings so browsers and assistive tools can communicate their purpose.",
+    "Every interactive control should work with a keyboard and show which item has focus. Test moving forward and backward through the page without using a mouse.",
+    "Readable text needs sufficient contrast and comfortable size. Color should not be the only way an error, success, or selected state is communicated.",
+    "Use the accessibility tree or a screen reader to check the names, roles, and states exposed by the page. Fix missing labels and confusing control descriptions.",
+  ],
+  performance: [
+    "Measure page experience before optimizing. Real-user metrics and browser performance recordings help identify whether loading, rendering, or interaction is the actual bottleneck.",
+    "Large scripts and styles can delay the first useful display. Remove unused work, split code when appropriate, and avoid loading resources before they are needed.",
+    "Images and fonts can account for a large portion of a page download. Choose suitable formats and dimensions, lazy-load offscreen images, and provide font fallbacks.",
+    "Responsive interactions should remain quick on slower devices. Profile the work triggered by an interaction and reduce unnecessary rendering or long-running tasks.",
+  ],
+  privacy: [
+    "Collect only information needed for a clear purpose. Explain why a field is needed and avoid keeping personal data longer than required.",
+    "Treat anything typed or pasted by a visitor as untrusted. Validate it at the right boundary, display it as text, and never place private credentials in browser code.",
+    "HTTPS protects information while it travels between a browser and a server. Request browser permissions only when needed and explain why before prompting.",
+  ],
+  images: [
+    "Alternative text should convey the useful meaning of an informative image in its surrounding page. Use empty alt text for decoration that adds no information.",
+    "Choose an image format and pixel dimensions suited to how it appears on the page. Oversized files waste bandwidth; width and height attributes help prevent layout shifts.",
+    "Responsive image markup lets the browser choose an appropriate source for the screen and resolution. Test that each candidate looks clear without downloading more than needed.",
+  ],
+  design: [
+    "Start with a layout that works in a narrow viewport, then enhance it for wider screens. This keeps essential content usable when space is limited.",
+    "Flexible grids, max-widths, and content-based sizing adapt better than fixed page widths. Let items wrap or resize as the available space changes.",
+    "A breakpoint is a point where the content needs a different arrangement, not a rule tied to a specific phone. Resize the page and add a breakpoint when the layout stops working well.",
+    "Check how a design works with touch, keyboard, and pointer input. Keep controls easy to use and respect preferences such as reduced motion.",
+  ],
+  forms: [
+    "A visible label explains what belongs in a field. Match the input type to the information, such as email or date, so browsers can offer useful controls.",
+    "Native constraints like required and type=email can catch common mistakes. Pair them with clear, specific messages that explain how to fix an invalid value.",
+    "A form sends data to a destination for processing. The server must validate the submission and handle failures; browser-only checks are not a security boundary.",
+    "Short labels, appropriate input types, and clear error messages make forms easier to complete on phones. Test the form at narrow widths and with the on-screen keyboard.",
+  ],
+  pwa: [
+    "A web app manifest provides a name, icons, and display preferences that browsers can use when a site is installed. Keep its start URL and assets valid.",
+    "A service worker installs, activates, and can handle requests in the background. Update it carefully so older cached content does not unexpectedly conflict with a new version.",
+    "Choose a caching strategy for each kind of resource. Static assets may be safe to reuse, while personalized or frequently changing data usually needs fresher responses.",
+    "Offline support should clearly communicate what is and is not available. Test with the network disabled and make sure cached content does not appear misleadingly current.",
+  ],
+  testing: [
+    "Small unit tests check a function's output for typical and boundary inputs. They help pinpoint regressions without needing to load the entire application.",
+    "Browser journey tests follow meaningful user actions, such as searching for a course and completing a lesson. Assert visible outcomes rather than internal details.",
+    "Visual and accessibility checks catch layout problems, missing labels, and keyboard barriers. Include different viewport sizes and input methods in your review.",
+    "Run the project's checks after changes and read failures before proceeding. A repeatable test workflow helps catch problems before they reach learners.",
+  ],
+  ai: [
+    "AI is most useful when a flexible suggestion helps with an open-ended task. Prefer a predictable rule for simple decisions that need consistent, verifiable results.",
+    "Tell people when their input is sent to an AI service, what is used, and why. Avoid sending secrets or personal data, and give users control over what they share.",
+    "Generated responses can be wrong or unavailable. Verify important claims, show useful error states, and provide a non-AI fallback when the service cannot respond.",
+  ],
 };
