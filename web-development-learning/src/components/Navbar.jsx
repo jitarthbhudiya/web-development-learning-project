@@ -28,7 +28,7 @@ export default function Navbar() {
         <div className={`collapse navbar-collapse ${open ? "show" : ""}`}>
           <div className="navbar-nav ms-auto align-items-lg-center">
             {links.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`} onClick={() => setOpen(false)}>{label}</NavLink>)}
-            <NavLink to="/fix-guides" className="nav-cta" onClick={() => setOpen(false)}>Start learning <span>↗</span></NavLink>
+            <NavLink to="/learn" className="nav-cta" onClick={() => setOpen(false)}>Start learning <span>↗</span></NavLink>
           </div>
         </div>
       </nav>

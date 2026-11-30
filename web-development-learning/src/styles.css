@@ -66,6 +66,24 @@
 .guide-check-feedback.correct{color:#24875d}
 .guide-check-feedback.incorrect{color:#a33b35}
 @media(max-width:767px){.fix-progress-panel{align-items:flex-start;flex-direction:column}.fix-progress-controls{width:100%;min-width:0}.fix-guide-filters select{min-height:46px}.guide-step-heading{align-items:flex-start;flex-direction:column}.guide-step-progress{width:100%}.guided-step-card{padding:14px}.guide-knowledge-check{padding:15px}}
+
+.topic-learning-card{display:flex;flex-direction:column;min-height:290px}
+.topic-activity{display:grid;gap:4px;margin-top:18px;padding-top:13px;border-top:1px solid #edf2f6}
+.topic-activity strong{color:var(--navy);font-size:10px}
+.topic-activity span{color:var(--muted);font-size:11px;line-height:1.55}
+.topic-start-link{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px;color:#1979ad;font-size:11px;font-weight:700}
+.topic-start-link:hover{color:var(--navy)}
+.learning-roadmap-section{padding:72px 0;background:#f5f9fc}
+.learning-roadmap-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:28px}
+.learning-roadmap-heading h2{margin:10px 0;color:var(--navy);font:800 30px/1.2 Manrope}
+.learning-roadmap-heading p{max-width:620px;margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.learning-roadmap-heading .btn-primary-custom{flex:0 0 auto;gap:14px}
+.learning-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.learning-roadmap article{padding:22px;border:1px solid #e1ebf2;border-radius:11px;background:#fff}
+.learning-roadmap article>span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e4f4fc;color:#247cae;font:800 10px monospace}
+.learning-roadmap h3{margin:17px 0 7px;color:var(--navy);font:700 15px Manrope}
+.learning-roadmap p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:767px){.learning-roadmap-heading{align-items:flex-start;flex-direction:column}.learning-roadmap{grid-template-columns:1fr}.learning-roadmap-heading h2{font-size:26px}}
 @media(max-width:767px){.ai-helper-form{padding:19px}.ai-helper-fields{grid-template-columns:1fr;gap:0}.ai-answer{padding:18px}.ai-answer-heading{align-items:flex-start;flex-direction:column}}
 
 .course-module.module-selected{border-color:#2788bf;background:#f3faff;box-shadow:0 0 0 2px #2788bf18}

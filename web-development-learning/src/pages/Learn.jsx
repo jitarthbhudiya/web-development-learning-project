@@ -5,14 +5,17 @@ import { learningTopics } from "../data/learning.js";
 import CourseQuiz from "../components/CourseQuiz.jsx";
 import { courseChecks, lessonTasks } from "../data/lessonPractice.js";
 import { lessonExplanations } from "../data/lessonExplanations.js";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 const progressStorageKey = "codestart-learning-progress";
 const tracks = ["All topics", ...new Set(learningTopics.map(topic => topic.track))];
 
 export default function Learn() {
+  const [searchParams] = useSearchParams();
+  const requestedCourseId = searchParams.get("course");
+  const initialCourseId = learningTopics.some(topic => topic.id === requestedCourseId) ? requestedCourseId : null;
   const [query, setQuery] = useState("");
   const [track, setTrack] = useState("All topics");
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(initialCourseId);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [completedLessons, setCompletedLessons] = useState([]);
   const [lessonAnswers, setLessonAnswers] = useState({});
