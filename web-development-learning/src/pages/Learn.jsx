@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CodeExample from "../components/CodeExample.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { learningTopics } from "../data/learning.js";
-import QuickQuiz from "../components/QuickQuiz.jsx";
 import CourseQuiz from "../components/CourseQuiz.jsx";
 import { courseChecks, lessonTasks } from "../data/lessonPractice.js";
 import { lessonExplanations } from "../data/lessonExplanations.js";
@@ -203,13 +202,6 @@ export default function Learn() {
         </div>
       </article>}
 
-      <section className="quick-quiz-wrap" aria-label="Web development knowledge check">
-        <div className="quick-quiz-heading">
-          <div className="eyebrow">KNOWLEDGE CHECK</div>
-          <p>Try 10 questions covering HTML, CSS, JavaScript, React, accessibility, and web performance.</p>
-        </div>
-        <QuickQuiz />
-      </section>
     </div></section>
   </div>;
 }
