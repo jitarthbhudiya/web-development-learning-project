@@ -7,6 +7,7 @@ const links = [
   ["/errors", "Types of Errors"],
   ["/fix-guides", "How to Fix Errors"],
   ["/learn", "Learn & Explore"],
+  ["/templates", "Templates"],
   ["/code-helper", "Code Helper"],
   ["/ai-helper", "AI Helper"],
   ["/playground", "Playground"],

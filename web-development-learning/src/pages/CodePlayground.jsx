@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading.jsx";
+import { websiteTemplates } from "../data/websiteTemplates.js";
 import "./CodePlayground.css";
 
 const starterHTML = `<div class="demo-card">
@@ -73,9 +75,14 @@ function createPreviewDocument(html, css, js) {
 }
 
 export default function CodePlayground() {
-  const [html, setHtml] = useState(starterHTML);
-  const [css, setCss] = useState(starterCSS);
-  const [js, setJs] = useState(starterJS);
+  const [searchParams] = useSearchParams();
+  const selectedTemplate = websiteTemplates.find(template => template.id === searchParams.get("template"));
+  const initialHTML = selectedTemplate?.html ?? starterHTML;
+  const initialCSS = selectedTemplate?.css ?? starterCSS;
+  const initialJS = selectedTemplate?.js ?? starterJS;
+  const [html, setHtml] = useState(initialHTML);
+  const [css, setCss] = useState(initialCSS);
+  const [js, setJs] = useState(initialJS);
   const [activeTab, setActiveTab] = useState("html");
   const [previewKey, setPreviewKey] = useState(0);
   const [copyMessage, setCopyMessage] = useState("");
@@ -90,9 +97,9 @@ export default function CodePlayground() {
   }
 
   function resetCode() {
-    setHtml(starterHTML);
-    setCss(starterCSS);
-    setJs(starterJS);
+    setHtml(initialHTML);
+    setCss(initialCSS);
+    setJs(initialJS);
     setActiveTab("html");
     setPreviewKey(previous => previous + 1);
     setCopyMessage("");
@@ -119,7 +126,12 @@ export default function CodePlayground() {
       <p>Write HTML, style it with CSS, add JavaScript, and see your webpage come to life.</p>
     </div></section>
     <section className="section-pad"><div className="container playground-container">
-      <SectionHeading eyebrow="LEARN BY BUILDING" title="Try code and see what it does" description="Edit the starter example, then run it to refresh your preview. Your code stays in this browser." />
+      <SectionHeading eyebrow={selectedTemplate ? `TEMPLATE · ${selectedTemplate.category.toUpperCase()}` : "LEARN BY BUILDING"} title={selectedTemplate ? `Customize ${selectedTemplate.name}` : "Try code and see what it does"} description={selectedTemplate ? `${selectedTemplate.summary} Edit the source below and run the preview to see your changes.` : "Edit the starter example and run it in a restricted browser preview. Reset any time."} />
+      {selectedTemplate && <div className="template-challenge-panel">
+        <div><strong>Make it yours</strong><span>Try one challenge, then experiment with your own idea.</span></div>
+        <ol>{selectedTemplate.challenges.map(challenge => <li key={challenge}>{challenge}</li>)}</ol>
+        <Link to="/templates">Choose another template <span aria-hidden="true">↗</span></Link>
+      </div>}
       <div className="playground-toolbar">
         <div className="playground-tabs" role="tablist" aria-label="Code language">
           {languageTabs.map(([key, label]) => <button

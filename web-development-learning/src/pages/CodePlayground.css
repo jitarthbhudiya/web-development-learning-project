@@ -31,5 +31,13 @@
 .playground-tips ol{margin:0;padding-left:22px;color:#526d82}
 .playground-tips li{padding:5px 0;font-size:12px;line-height:1.7}
 .playground-safety-note{margin:14px 0 0;color:#829ab1;font-size:11px;line-height:1.7}
+.template-challenge-panel{margin:-10px 0 22px;padding:17px 19px;border:1px solid #dcebf4;border-radius:10px;background:#f5faff}
+.template-challenge-panel>div strong,.template-challenge-panel>div span{display:block}
+.template-challenge-panel>div strong{color:var(--navy);font:700 12px Manrope}
+.template-challenge-panel>div span{margin-top:4px;color:var(--muted);font-size:10px}
+.template-challenge-panel ol{display:grid;gap:4px;margin:12px 0;padding-left:18px;color:#526d82}
+.template-challenge-panel li{font-size:10px;line-height:1.6}
+.template-challenge-panel>a{color:#1979ad;font-size:10px;font-weight:700}
+.template-challenge-panel>a:hover{color:var(--navy)}
 @media(max-width:800px){.playground-workspace{grid-template-columns:1fr}.playground-preview-panel{border-left:0;border-top:1px solid var(--line)}.playground-editor{min-height:300px}.playground-preview{min-height:400px}}
 @media(max-width:500px){.playground-toolbar{align-items:stretch}.playground-tabs,.playground-actions{width:100%}.playground-toolbar button{flex:1}.playground-tips{padding:19px}}

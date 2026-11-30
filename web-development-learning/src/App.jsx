@@ -7,6 +7,7 @@ import Errors from "./pages/Errors.jsx";
 import FixGuides from "./pages/FixGuides.jsx";
 import Contact from "./pages/Contact.jsx";
 import Learn from "./pages/Learn.jsx";
+import Templates from "./pages/Templates.jsx";
 import CodeHelper from "./pages/CodeHelper.jsx";
 import AIHelper from "./pages/AIHelper.jsx";
 import CodePlayground from "./pages/CodePlayground.jsx";
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/errors" element={<Errors />} />
           <Route path="/fix-guides" element={<FixGuides />} />
           <Route path="/learn" element={<Learn />} />
+          <Route path="/templates" element={<Templates />} />
           <Route path="/code-helper" element={<CodeHelper />} />
           <Route path="/ai-helper" element={<AIHelper />} />
           <Route path="/playground" element={<CodePlayground />} />
