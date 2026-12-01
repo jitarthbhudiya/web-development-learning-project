@@ -18,7 +18,44 @@
   0%,100%{box-shadow:0 0 0 0 #35b88a35}
   50%{box-shadow:0 0 0 5px #35b88a00}
 }
+@keyframes hero-smoke-rise{
+  0%{opacity:0;transform:translate3d(14px,24px,0) scale(.7) rotate(-12deg)}
+  18%{opacity:.86}
+  72%{opacity:.5;transform:translate3d(-4px,-34px,0) scale(1.02) rotate(5deg)}
+  100%{opacity:0;transform:translate3d(-18px,-76px,0) scale(1.2) rotate(13deg)}
+}
 
+.hero-visual::before,.hero-visual::after{
+  position:absolute;
+  z-index:3;
+  width:170px;
+  height:220px;
+  border-radius:50%;
+  content:"";
+  filter:blur(14px);
+  opacity:0;
+  pointer-events:none;
+}
+.hero-visual::before{
+  bottom:12%;
+  left:8%;
+  background:
+    radial-gradient(ellipse at 42% 42%,rgba(116,151,170,.7),transparent 62%),
+    radial-gradient(ellipse at 68% 68%,rgba(218,229,236,.9),transparent 60%),
+    radial-gradient(ellipse at 32% 78%,rgba(133,164,180,.66),transparent 58%);
+}
+.hero-visual::after{
+  top:10%;
+  right:8%;
+  width:145px;
+  height:190px;
+  background:
+    radial-gradient(ellipse at 56% 40%,rgba(125,149,180,.7),transparent 62%),
+    radial-gradient(ellipse at 35% 68%,rgba(224,226,238,.9),transparent 60%),
+    radial-gradient(ellipse at 72% 80%,rgba(123,162,177,.66),transparent 58%);
+}
+.hero-visual:hover::before{animation:hero-smoke-rise 2.8s ease-out infinite}
+.hero-visual:hover::after{animation:hero-smoke-rise 3.1s -.9s ease-out infinite}
 .page-hero{
   position:relative;
   isolation:isolate;
@@ -134,6 +171,7 @@ button:not(:disabled):hover,.btn-primary-custom:hover,
     transition:none!important;
   }
   .motion-reveal{opacity:1!important}
+  .hero-visual::before,.hero-visual::after{display:none!important}
   .topic-card:hover,.content-card:hover,.template-card:hover,
   .learning-roadmap article:hover,.guide-option:hover,
   .contact-form:hover,.helper-form:hover,.playground-tips:hover,
