@@ -1,0 +1,46 @@
+.xray-container{max-width:1000px}
+.xray-form{margin:0 0 25px}
+.xray-form>label{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;font-weight:700}
+.xray-input-row{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px;border:1px solid #dce6ee;border-radius:10px;background:#fff;box-shadow:0 8px 24px #102a4308}
+.xray-input-row>span{padding-left:10px;color:#2788bf;font-size:23px}
+.xray-input-row input{min-width:0;flex:1;border:0;outline:0;color:var(--navy);font:13px 'DM Sans'}
+.xray-input-row input:focus-visible{outline:2px solid #2788bf;outline-offset:3px;border-radius:3px}
+.xray-input-row button{flex:0 0 auto;border:0;border-radius:7px;background:#147bb5;color:#fff;padding:13px 17px;font:700 12px 'DM Sans';cursor:pointer}
+.xray-input-row button:hover{background:var(--navy)}
+.xray-input-row button:focus-visible{outline:3px solid #2788bf;outline-offset:2px}
+.xray-input-row button span{margin-left:8px;color:#8ed7ff}
+.xray-hint,.xray-error{margin:8px 0 0;font-size:11px}
+.xray-hint{color:#829ab1}
+.xray-error{color:#a63d3d}
+.xray-preview-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 12px 32px #102a4308}
+.xray-preview-toolbar{display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 15px;border-bottom:1px solid var(--line);background:#f5f9fc}
+.xray-browser-dots{display:flex;gap:5px;flex:0 0 auto}
+.xray-browser-dots i{width:8px;height:8px;border-radius:50%;background:#ff8585}
+.xray-browser-dots i:nth-child(2){background:#f5c46b}
+.xray-browser-dots i:nth-child(3){background:#63c89c}
+.xray-preview-address{overflow:hidden;flex:1;color:#627d98;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.xray-preview-toolbar>a{flex:0 0 auto;color:#1979ad;font-size:10px;font-weight:700}
+.xray-preview-toolbar>a:hover{color:var(--navy)}
+.xray-preview-frame{display:block;width:100%;height:520px;border:0;background:#fff}
+.xray-empty-preview{display:grid;min-height:350px;place-content:center;justify-items:center;padding:35px;text-align:center;background:linear-gradient(135deg,#f7fbfe,#fff)}
+.xray-empty-preview>span{display:grid;width:54px;height:54px;place-items:center;border-radius:16px;background:#e2f4ff;color:#187bb2;font-size:27px}
+.xray-empty-preview h3{margin:18px 0 6px;color:var(--navy);font:800 19px Manrope}
+.xray-empty-preview p{margin:0;color:var(--muted);font-size:12px}
+.xray-embed-note{margin:10px 0 0;color:#829ab1;font-size:11px;line-height:1.7}
+.xray-embed-note strong{color:#486581}
+.xray-guide{margin-top:72px}
+.xray-region-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.xray-region-card{min-width:0;padding:20px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.xray-region-icon{display:grid;width:38px;height:38px;place-items:center;margin-bottom:15px;border-radius:10px;background:#eaf6fd;color:#247cae;font-size:20px}
+.xray-region-tag{color:#2784b9;font:700 10px Consolas,monospace}
+.xray-region-card h3{margin:7px 0;color:var(--navy);font:800 15px Manrope}
+.xray-region-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.xray-how-it-works{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;margin-top:45px;padding:28px;border:1px solid #dcebf4;border-radius:12px;background:#f5faff}
+.xray-how-it-works h2{margin:10px 0;color:var(--navy);font:800 23px/1.3 Manrope}
+.xray-how-it-works>div>p{margin:0;color:#526d82;font-size:12px;line-height:1.8}
+.xray-limit-note{padding:18px;border:1px solid #dce6ee;border-radius:9px;background:#fff}
+.xray-limit-note strong{color:var(--navy);font:700 12px Manrope}
+.xray-limit-note p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:800px){.xray-region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xray-preview-frame{height:450px}}
+@media(max-width:600px){.xray-input-row{flex-wrap:wrap;padding:9px}.xray-input-row>span{padding-left:4px}.xray-input-row input{flex-basis:calc(100% - 55px)}.xray-input-row button{width:100%}.xray-preview-toolbar{gap:9px;padding:10px}.xray-preview-frame{height:380px}.xray-guide{margin-top:52px}.xray-region-grid{gap:10px}.xray-region-card{padding:15px}.xray-how-it-works{grid-template-columns:1fr;padding:21px}}
+@media(max-width:380px){.xray-region-grid{grid-template-columns:1fr}}
