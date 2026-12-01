@@ -1,0 +1,147 @@
+@keyframes page-motion-enter{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes page-orb-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.38}
+  50%{transform:translate3d(-18px,16px,0) scale(1.08);opacity:.62}
+}
+@keyframes motion-icon-pop{
+  0%,100%{transform:scale(1) rotate(0)}
+  45%{transform:scale(1.12) rotate(-7deg)}
+}
+@keyframes motion-tab-enter{
+  from{opacity:.7;transform:translateY(3px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes motion-status-pulse{
+  0%,100%{box-shadow:0 0 0 0 #35b88a35}
+  50%{box-shadow:0 0 0 5px #35b88a00}
+}
+
+.page-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.page-hero::after{
+  position:absolute;
+  z-index:0;
+  top:-185px;
+  right:-90px;
+  width:390px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#b8e4f8 0%,#dff3fc 36%,transparent 70%);
+  content:"";
+  pointer-events:none;
+  animation:page-orb-drift 11s ease-in-out infinite;
+}
+.page-hero>.container{position:relative;z-index:1}
+.motion-reveal{
+  opacity:0;
+  transition:opacity .55s cubic-bezier(.2,.7,.25,1);
+}
+.motion-reveal.motion-revealed{opacity:1}
+
+.nav-link{
+  position:relative;
+}
+.nav-link::after{
+  position:absolute;
+  right:13px;
+  bottom:5px;
+  left:13px;
+  height:2px;
+  border-radius:2px;
+  background:#2788bf;
+  content:"";
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.brand-mark{transition:transform .25s ease,box-shadow .25s ease}
+.brand:hover .brand-mark{
+  transform:rotate(-7deg) scale(1.06);
+  box-shadow:0 7px 18px #102a432b;
+}
+
+button:not(:disabled),.btn-primary-custom,.template-open-button,
+.topic-start-link,.nav-cta,.resource-links a{
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+button:not(:disabled):hover,.btn-primary-custom:hover,
+.template-open-button:hover,.nav-cta:hover,.resource-links a:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+}
+.btn-primary-custom span,.nav-cta span,.template-open-button span,
+.btn-text span,.topic-start-link span{
+  display:inline-block;
+  transition:transform .2s ease;
+}
+.btn-primary-custom:hover span,.nav-cta:hover span,
+.template-open-button:hover span,.btn-text:hover span,
+.topic-start-link:hover span{transform:translateX(4px)}
+
+.topic-card,.content-card,.template-card,.learning-roadmap article,
+.guide-option,.contact-form,.helper-form,.playground-tips,
+.quote-panel,.notice-box,.tip-box,.checklist-card,.code-window,
+.template-learning-note,.cta-panel{
+  transition:transform .28s cubic-bezier(.2,.7,.25,1),
+    box-shadow .28s ease,border-color .28s ease;
+}
+.topic-card:hover,.content-card:hover,.template-card:hover,
+.learning-roadmap article:hover,.guide-option:hover,
+.contact-form:hover,.helper-form:hover,.playground-tips:hover,
+.quote-panel:hover,.notice-box:hover,.tip-box:hover,
+.checklist-card:hover,.code-window:hover,
+.template-learning-note:hover,.cta-panel:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px #102a4314;
+}
+.topic-card:hover .topic-icon,.content-card:hover .topic-icon,
+.contact-info:hover .contact-info-icon{
+  animation:motion-icon-pop .42s ease;
+}
+.guide-option i{display:inline-block;transition:transform .2s ease}
+.guide-option:hover i{transform:translateX(4px)}
+.learning-tab.selected{animation:motion-tab-enter .28s ease}
+.playground-tabs button.active{animation:motion-tab-enter .28s ease}
+.playground-preview-indicator{position:relative}
+.playground-preview-indicator::before{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin:0 6px 1px 0;
+  border-radius:50%;
+  background:#35b88a;
+  content:"";
+  animation:motion-status-pulse 2.2s ease-out infinite;
+}
+.alert-success,.alert-danger,.playground-copy-message{
+  animation:page-motion-enter .35s ease-out;
+}
+
+@media(max-width:767px){
+  .page-hero::after{top:-190px;right:-170px;opacity:.28}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .motion-reveal{opacity:1!important}
+  .topic-card:hover,.content-card:hover,.template-card:hover,
+  .learning-roadmap article:hover,.guide-option:hover,
+  .contact-form:hover,.helper-form:hover,.playground-tips:hover,
+  .quote-panel:hover,.notice-box:hover,.tip-box:hover,
+  .checklist-card:hover,.code-window:hover,
+  .template-learning-note:hover,.cta-panel:hover,
+  button:not(:disabled):hover,.btn-primary-custom:hover,
+  .template-open-button:hover,.nav-cta:hover{
+    transform:none!important;
+  }
+}

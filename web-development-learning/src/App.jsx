@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -12,7 +13,63 @@ import CodeHelper from "./pages/CodeHelper.jsx";
 import AIHelper from "./pages/AIHelper.jsx";
 import CodePlayground from "./pages/CodePlayground.jsx";
 
+const motionTargets = [
+  ".page-hero > .container",
+  ".section-heading",
+  ".topic-card",
+  ".content-card",
+  ".template-card",
+  ".learning-roadmap article",
+  ".learning-roadmap-heading",
+  ".guide-option",
+  ".contact-info",
+  ".helper-result-card",
+  ".guide-detail",
+  ".learning-detail",
+  ".contact-form",
+  ".helper-form",
+  ".playground-workspace",
+  ".playground-tips",
+  ".template-learning-note",
+  ".cta-panel",
+  ".quote-panel",
+  ".notice-box",
+  ".tip-box",
+  ".checklist-card",
+  ".code-window",
+  ".empty-state",
+  ".objective",
+  ".learning-tab",
+].join(", ");
+
 export default function App() {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("motion-revealed");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+    document.querySelectorAll(motionTargets).forEach(element => {
+      element.classList.add("motion-reveal");
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   return (
     <div className="site-shell">
       <Navbar />
