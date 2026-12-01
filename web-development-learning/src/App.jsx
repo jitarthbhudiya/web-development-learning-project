@@ -11,7 +11,6 @@ import Templates from "./pages/Templates.jsx";
 import CodeHelper from "./pages/CodeHelper.jsx";
 import AIHelper from "./pages/AIHelper.jsx";
 import CodePlayground from "./pages/CodePlayground.jsx";
-import WebsiteXRay from "./pages/WebsiteXRay.jsx";
 
 export default function App() {
   return (
@@ -28,7 +27,6 @@ export default function App() {
           <Route path="/code-helper" element={<CodeHelper />} />
           <Route path="/ai-helper" element={<AIHelper />} />
           <Route path="/playground" element={<CodePlayground />} />
-          <Route path="/website-xray" element={<WebsiteXRay />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
