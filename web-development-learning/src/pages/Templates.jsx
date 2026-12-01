@@ -11,7 +11,7 @@ export default function Templates() {
       <p>Pick a starter website, change its HTML, CSS, and JavaScript, and learn by making it your own.</p>
     </div></section>
     <section className="section-pad"><div className="container template-gallery-container">
-      <SectionHeading eyebrow="PICK A STARTER" title="Choose something you want to build" description="Every template opens in the code playground with editable source and a sandboxed preview. Try the suggested changes, then experiment with your own ideas." />
+      <SectionHeading eyebrow="PICK A STARTER" title="Choose something you want to build" description={`Explore ${websiteTemplates.length} different starters. Every template opens in the code playground with editable source and a sandboxed preview. Try the suggested changes, then experiment with your own ideas.`} />
       <div className="template-gallery">
         {websiteTemplates.map(template => <article className="template-card" key={template.id}>
           <div className={`template-preview template-preview-${template.id}`} aria-hidden="true">

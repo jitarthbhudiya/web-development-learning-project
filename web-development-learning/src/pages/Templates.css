@@ -5,6 +5,23 @@
 .template-preview{--preview-accent:#6d5ce8;--preview-bg:#f3f1ff;min-height:235px;padding:13px;background:var(--preview-bg)}
 .template-preview-cafe{--preview-accent:#a44f2a;--preview-bg:#f5e8d8}
 .template-preview-product{--preview-accent:#4f46e5;--preview-bg:#eef0ff}
+.template-preview-travel{--preview-accent:#315c48;--preview-bg:#dce9df}
+.template-preview-photography{--preview-accent:#515956;--preview-bg:#eeece7}
+.template-preview-event{--preview-accent:#ed6847;--preview-bg:#f8ece5}
+.template-preview-course{--preview-accent:#39734e;--preview-bg:#e5f0e2}
+.template-preview-nonprofit{--preview-accent:#48785a;--preview-bg:#e6eee2}
+.template-preview-fitness{--preview-accent:#1f2420;--preview-bg:#c9f06b}
+.template-preview-bakery{--preview-accent:#784b32;--preview-bg:#f4e4d1}
+.template-preview-dashboard{--preview-accent:#3866c7;--preview-bg:#eaf0fb}
+.template-preview-store{--preview-accent:#344a3c;--preview-bg:#e7eee5}
+.template-preview-real-estate{--preview-accent:#355640;--preview-bg:#e5ece4}
+.template-preview-podcast{--preview-accent:#344b3b;--preview-bg:#ebe2d5}
+.template-preview-newsletter{--preview-accent:#405947;--preview-bg:#ede9df}
+.template-preview-architecture{--preview-accent:#536251;--preview-bg:#efeee9}
+.template-preview-book-launch{--preview-accent:#465d43;--preview-bg:#e8e2d4}
+.template-preview-music{--preview-accent:#c45648;--preview-bg:#f1e4eb}
+.template-preview-museum{--preview-accent:#9b6845;--preview-bg:#f4f0e8}
+.template-preview-wedding{--preview-accent:#71836c;--preview-bg:#f1eee5}
 .template-preview-browser{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px 6px 0 0;background:#fff}
 .template-preview-browser>span{width:6px;height:6px;border-radius:50%;background:#ff8585}
 .template-preview-browser>span:nth-child(2){background:#f5c46b}
