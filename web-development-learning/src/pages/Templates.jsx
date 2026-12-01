@@ -3,6 +3,21 @@ import SectionHeading from "../components/SectionHeading.jsx";
 import { websiteTemplates } from "../data/websiteTemplates.js";
 import "./Templates.css";
 
+function createTemplatePreview(template) {
+  const safeCSS = template.css.replace(/<\/style/gi, "<\\/style");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
+  <style>${safeCSS}\nhtml, body { overflow: hidden !important; }</style>
+</head>
+<body>${template.html}</body>
+</html>`;
+}
+
 export default function Templates() {
   return <div className="page-wrap">
     <section className="page-hero"><div className="container">
@@ -15,15 +30,13 @@ export default function Templates() {
       <div className="template-gallery">
         {websiteTemplates.map(template => <article className="template-card" key={template.id}>
           <div className={`template-preview template-preview-${template.id}`} aria-hidden="true">
-            <div className="template-preview-browser"><span /><span /><span /><b>{template.category}</b></div>
-            <div className="template-preview-nav"><strong>{template.name}</strong><i /><i /></div>
-            <div className="template-preview-content">
-              <span className="template-preview-kicker">{template.category}</span>
-              <strong>{template.previewTitle}</strong>
-              <p>{template.previewText}</p>
-              <span className="template-preview-button">Explore</span>
-            </div>
-            <div className="template-preview-blocks"><i /><i /><i /></div>
+            <iframe
+              className="template-preview-frame"
+              title={`${template.name} design preview`}
+              tabIndex={-1}
+              sandbox=""
+              srcDoc={createTemplatePreview(template)}
+            />
           </div>
           <div className="template-card-content">
             <div className="template-card-meta"><span className="category-pill">{template.category}</span><span>{template.level}</span></div>
