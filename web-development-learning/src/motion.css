@@ -54,8 +54,8 @@
     radial-gradient(ellipse at 35% 68%,rgba(224,226,238,.9),transparent 60%),
     radial-gradient(ellipse at 72% 80%,rgba(123,162,177,.66),transparent 58%);
 }
-.hero-visual:hover::before{animation:hero-smoke-rise 2.8s ease-out infinite}
-.hero-visual:hover::after{animation:hero-smoke-rise 3.1s -.9s ease-out infinite}
+.hero-visual:not(:has(.floating-note:hover)):hover::before{animation:hero-smoke-rise 2.8s ease-out infinite}
+.hero-visual:not(:has(.floating-note:hover)):hover::after{animation:hero-smoke-rise 3.1s -.9s ease-out infinite}
 .page-hero{
   position:relative;
   isolation:isolate;
