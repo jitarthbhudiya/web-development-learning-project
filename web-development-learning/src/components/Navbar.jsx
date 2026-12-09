@@ -11,6 +11,7 @@ const links = [
   ["/code-helper", "Code Helper"],
   ["/ai-helper", "AI Helper"],
   ["/playground", "Playground"],
+  ["/time-portal", "Time Portal"],
   ["/contact", "Contact"],
 ];
 

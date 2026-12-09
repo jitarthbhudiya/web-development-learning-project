@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading.jsx";
+import "./WebTimePortal.css";
 const topics = [
   { id: "html", icon: "⌁", title: "HTML", text: "Build the structure and meaning of a web page.", activity: "Create a semantic profile page." },
   { id: "css", icon: "✳", title: "CSS", text: "Style pages with colour, spacing and responsive layouts.", activity: "Style a card and make it fit small screens." },
@@ -32,6 +33,7 @@ export default function Home() {
         <article><span>03</span><h3>Check your learning</h3><p>Mark lessons complete, answer the course check, and return whenever you are ready.</p></article>
       </div>
     </div></section>
+    <section className="time-portal-promo-section"><div className="container time-portal-promo"><div className="time-portal-promo-art" aria-hidden="true"><span>1969</span><i /><b>WWW</b><i /><span>NOW</span></div><div><div className="eyebrow">TAKE A TRIP THROUGH TIME</div><h2>The web didn't happen overnight.</h2><p>Travel through the ideas, inventions, and turning points that shaped the internet we use today.</p><Link to="/time-portal" className="btn-primary-custom">Open the Time Portal <span>↗</span></Link></div></div></section>
     <section className="mistake-section"><div className="container mistake-grid"><div><div className="eyebrow light-eyebrow">A BETTER WAY TO LEARN</div><h2>Mistakes are not the end.<br /><span>They are part of the process.</span></h2><p>Every developer sees errors. The important skill is learning how to read them, find their causes and work through a solution.</p><Link to="/errors" className="btn-light-custom">Explore common errors →</Link></div><div className="checklist-card"><div className="checklist-title"><span>✦</span> A simple debugging routine</div>{steps.map((s, i) => <div className="check-row" key={s}><span>{String(i + 1).padStart(2, "0")}</span>{s}<b>✓</b></div>)}</div></div></section>
     <section className="section-pad"><div className="container cta-panel"><div><div className="eyebrow">READY WHEN YOU ARE</div><h2>Your next breakthrough<br />could be one fix away.</h2><p>Try the private code helper or explore beginner-friendly lessons.</p></div><Link to="/code-helper" className="btn-primary-custom">Get help with code <span>→</span></Link></div></section>
   </>;

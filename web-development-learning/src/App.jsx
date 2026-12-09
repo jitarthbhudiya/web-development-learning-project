@@ -12,6 +12,7 @@ import Templates from "./pages/Templates.jsx";
 import CodeHelper from "./pages/CodeHelper.jsx";
 import AIHelper from "./pages/AIHelper.jsx";
 import CodePlayground from "./pages/CodePlayground.jsx";
+import WebTimePortal from "./pages/WebTimePortal.jsx";
 
 const motionTargets = [
   ".page-hero > .container",
@@ -84,6 +85,7 @@ export default function App() {
           <Route path="/code-helper" element={<CodeHelper />} />
           <Route path="/ai-helper" element={<AIHelper />} />
           <Route path="/playground" element={<CodePlayground />} />
+          <Route path="/time-portal" element={<WebTimePortal />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
