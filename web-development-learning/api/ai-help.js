@@ -72,10 +72,10 @@ export default async function handler(req, res) {
     return sendError(res, 429, "Too many requests. Please wait a few minutes and try again.");
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY || process.env.OPEN_AI_KEY;
   const model = process.env.OPENAI_MODEL;
   if (!apiKey || !model) {
-    console.error("AI Helper is missing OPENAI_API_KEY or OPENAI_MODEL configuration.");
+    console.error("AI Helper is missing an OpenAI API key or OPENAI_MODEL configuration.");
     return sendError(res, 503, "The AI Helper is not configured yet. Please try again later.");
   }
 
