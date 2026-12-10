@@ -27,9 +27,9 @@
   --portal-accent:#88d5ed;
   display:grid;
   grid-template-columns:.9fr 1.1fr;
-  align-items:center;
+  align-items:start;
   gap:42px;
-  min-height:330px;
+  min-height:430px;
   padding:38px clamp(22px,6vw,65px);
   background:
     radial-gradient(ellipse at 18% 55%,color-mix(in srgb,var(--portal-accent) 15%,transparent),transparent 42%),
@@ -48,6 +48,7 @@
   display:grid;
   min-height:235px;
   place-items:center;
+  align-self:start;
   isolation:isolate;
   overflow:hidden;
   border:1px solid color-mix(in srgb,var(--portal-accent) 35%,transparent);
@@ -55,7 +56,7 @@
   background:
     radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--portal-accent) 17%,transparent),transparent 55%),
     #0d253b;
-  animation:time-portal-arrive .65s cubic-bezier(.2,.7,.25,1) both;
+  animation:time-portal-arrive-forward .65s cubic-bezier(.2,.7,.25,1) both;
 }
 .time-event-orbit{
   position:absolute;
@@ -95,7 +96,11 @@
   font:700 8px Consolas,monospace;
   letter-spacing:1.1px;
 }
-.time-event-copy{animation:time-portal-copy-in .45s .08s ease both}
+.time-event-copy{animation:time-portal-copy-forward .45s .08s ease both}
+.time-event[data-direction="forward"] .time-event-art{animation-name:time-portal-arrive-forward}
+.time-event[data-direction="backward"] .time-event-art{animation-name:time-portal-arrive-backward}
+.time-event[data-direction="forward"] .time-event-copy{animation-name:time-portal-copy-forward}
+.time-event[data-direction="backward"] .time-event-copy{animation-name:time-portal-copy-backward}
 .time-event-era{
   margin:0 0 11px;
   color:var(--portal-accent);
@@ -115,8 +120,76 @@
   max-width:490px;
   margin:0;
   color:#b5c8d7;
+  font-size:13px;
+  line-height:1.75;
+}
+.time-event-detail{
+  max-width:490px;
+  margin-top:21px;
+}
+.time-event-detail h3{
+  margin:0 0 10px;
+  color:#e4edf4;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+.time-event-detail ul{
+  display:grid;
+  gap:8px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.time-event-detail li{
+  position:relative;
+  padding-left:16px;
+  color:#b5c8d7;
   font-size:12px;
-  line-height:1.8;
+  line-height:1.65;
+}
+.time-event-detail li::before{
+  position:absolute;
+  top:.63em;
+  left:0;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--portal-accent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--portal-accent) 75%,transparent);
+  content:"";
+}
+.time-event-impact{
+  max-width:490px;
+  margin-top:17px;
+  padding:12px 14px;
+  border-left:2px solid var(--portal-accent);
+  background:#ffffff08;
+}
+.time-event-impact span{
+  color:var(--portal-accent);
+  font:700 8px Consolas,monospace;
+  letter-spacing:1px;
+}
+.time-event-impact p{
+  margin:6px 0 0;
+  color:#c6d5e0;
+  font-size:11px;
+  line-height:1.65;
+}
+.time-event-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:14px;
+}
+.time-event-tags span{
+  padding:5px 8px;
+  border:1px solid color-mix(in srgb,var(--portal-accent) 28%,transparent);
+  border-radius:20px;
+  background:color-mix(in srgb,var(--portal-accent) 8%,transparent);
+  color:#c8d8e4;
+  font:700 9px 'DM Sans',sans-serif;
 }
 .time-event-controls{
   display:flex;
@@ -156,59 +229,67 @@
 .time-rail-heading{display:flex;justify-content:space-between;color:#8099ad;font:700 8px Consolas,monospace;letter-spacing:1.2px}
 .time-rail-heading span:last-child{color:#d8e8f4}
 .time-rail{
-  position:relative;
   display:flex;
-  justify-content:space-between;
-  margin-top:20px;
-}
-.time-rail-track{
-  position:absolute;
-  top:7px;
-  right:0;
-  left:0;
-  height:2px;
-  background:#ffffff20;
-}
-.time-rail-track>span{
-  display:block;
-  width:var(--timeline-progress);
-  height:100%;
-  background:linear-gradient(90deg,#4ba5cb,#9de6d4);
-  transition:width .5s cubic-bezier(.2,.7,.25,1);
+  gap:9px;
+  margin:17px -8px -8px;
+  padding:8px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-behavior:smooth;
+  scrollbar-color:#54758c transparent;
+  scrollbar-width:thin;
 }
 .time-rail-stop{
-  position:relative;
-  z-index:1;
-  display:grid;
-  justify-items:center;
+  display:flex;
+  flex:0 0 74px;
+  align-items:center;
   gap:8px;
-  width:42px;
-  padding:0;
-  border:0;
-  background:transparent;
+  min-height:36px;
+  padding:0 9px;
+  border:1px solid #ffffff12;
+  border-radius:7px;
+  background:#ffffff05;
+  color:inherit;
   cursor:pointer;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.time-rail-stop:hover{
+  transform:translateY(-2px);
+  border-color:#b9e8f566;
+  background:#ffffff0b;
 }
 .time-rail-dot{
-  width:15px;
-  height:15px;
+  position:relative;
+  flex:0 0 8px;
+  width:8px;
+  height:8px;
   border:1px solid #7691a6;
   border-radius:50%;
   background:#0e263b;
   transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-.time-rail-stop:hover .time-rail-dot{transform:scale(1.2);border-color:#b9e8f5}
-.time-rail-stop.active .time-rail-dot{
-  transform:scale(1.2);
-  border-color:#a6e5ed;
-  background:#8ed7e4;
-  box-shadow:0 0 0 5px #8ed7e426,0 0 18px #8ed7e499;
 }
 .time-rail-year{
   color:#8099ad;
   font:700 8px Consolas,monospace;
   transition:color .2s ease;
 }
+.time-rail-stop.active{
+  transform:translateY(-2px);
+  border-color:#8ed7e477;
+  background:linear-gradient(135deg,#8ed7e41f,#8ed7e408);
+  box-shadow:0 5px 18px #0002,inset 0 0 18px #8ed7e40c;
+}
+.time-rail-stop.active .time-rail-dot{
+  transform:scale(1.1);
+  border-color:#a6e5ed;
+  background:#8ed7e4;
+  box-shadow:0 0 0 4px #8ed7e426,0 0 15px #8ed7e499;
+}
 .time-rail-stop.active .time-rail-year{color:#e7f4f7}
+.time-rail-stop:focus-visible{
+  outline:3px solid #a6e5ed;
+  outline-offset:3px;
+}
 .time-portal-footer{
   display:flex;
   justify-content:space-between;
@@ -270,15 +351,17 @@
 
 @keyframes time-portal-orbit{to{transform:rotate(360deg)}}
 @keyframes time-portal-symbol{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
-@keyframes time-portal-arrive{from{opacity:0;transform:scale(.94) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes time-portal-copy-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes time-portal-arrive-forward{from{opacity:0;transform:perspective(700px) rotateY(-12deg) translateX(24px) scale(.96);filter:blur(4px)}to{opacity:1;transform:perspective(700px) rotateY(0) translateX(0) scale(1);filter:blur(0)}}
+@keyframes time-portal-arrive-backward{from{opacity:0;transform:perspective(700px) rotateY(12deg) translateX(-24px) scale(.96);filter:blur(4px)}to{opacity:1;transform:perspective(700px) rotateY(0) translateX(0) scale(1);filter:blur(0)}}
+@keyframes time-portal-copy-forward{from{opacity:0;transform:translateX(20px) translateY(8px);filter:blur(3px)}to{opacity:1;transform:translateX(0) translateY(0);filter:blur(0)}}
+@keyframes time-portal-copy-backward{from{opacity:0;transform:translateX(-20px) translateY(8px);filter:blur(3px)}to{opacity:1;transform:translateX(0) translateY(0);filter:blur(0)}}
 
 @media(max-width:767px){
   .time-event{grid-template-columns:1fr;gap:24px;padding:24px}
   .time-event-art{min-height:180px}
   .time-event-orbit-two{width:190px}
-  .time-rail-wrap{overflow-x:auto}
-  .time-rail{min-width:620px}
+  .time-event-description{font-size:12px}
+  .time-rail-wrap{padding-right:18px;padding-left:18px}
   .time-portal-footer{align-items:flex-start;flex-direction:column}
   .time-portal-promo{grid-template-columns:1fr;gap:22px;padding:22px}
 }
@@ -286,6 +369,7 @@
   .time-event-art,.time-event-copy,.time-event-orbit-one,
   .time-event-orbit-two,.time-event-symbol,.time-portal-promo-art::before,
   .time-portal-promo-art::after{animation:none!important}
-  .time-rail-track>span,.time-rail-dot,.time-event-controls button,
+  .time-rail,.time-rail-stop,.time-rail-dot,.time-event-controls button,
   .time-portal-footer a span{transition:none!important}
+  .time-rail{scroll-behavior:auto}
 }
