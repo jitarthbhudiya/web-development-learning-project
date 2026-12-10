@@ -1,4 +1,11 @@
 .time-portal-container{max-width:1000px}
+.time-portal-page .page-hero{padding:32px 0 28px}
+.time-portal-page .page-hero h1{margin:10px 0;font-size:clamp(36px,4vw,44px)}
+.time-portal-page .page-hero p{font-size:13px;line-height:1.6}
+.time-portal-page .section-pad{padding:36px 0}
+.time-portal-page .section-heading{margin-bottom:24px}
+.time-portal-page .section-heading h2{margin:8px 0;font-size:28px}
+.time-portal-page .section-heading p{font-size:12px;line-height:1.6}
 .time-machine{
   overflow:hidden;
   border:1px solid #264a66;
@@ -26,11 +33,11 @@
 .time-event{
   --portal-accent:#88d5ed;
   display:grid;
-  grid-template-columns:.9fr 1.1fr;
+  grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
   align-items:start;
-  gap:42px;
-  min-height:430px;
-  padding:38px clamp(22px,6vw,65px);
+  gap:30px;
+  min-height:0;
+  padding:30px clamp(22px,6vw,65px);
   background:
     radial-gradient(ellipse at 18% 55%,color-mix(in srgb,var(--portal-accent) 15%,transparent),transparent 42%),
     linear-gradient(120deg,#102a43,#0b2034 72%);
@@ -46,7 +53,7 @@
 .time-event-art{
   position:relative;
   display:grid;
-  min-height:235px;
+  min-height:205px;
   place-items:center;
   align-self:start;
   isolation:isolate;
@@ -120,12 +127,12 @@
   max-width:490px;
   margin:0;
   color:#b5c8d7;
-  font-size:13px;
-  line-height:1.75;
+  font-size:12px;
+  line-height:1.65;
 }
 .time-event-detail{
   max-width:490px;
-  margin-top:21px;
+  margin-top:16px;
 }
 .time-event-detail h3{
   margin:0 0 10px;
@@ -161,7 +168,7 @@
 }
 .time-event-impact{
   max-width:490px;
-  margin-top:17px;
+  margin-top:13px;
   padding:12px 14px;
   border-left:2px solid var(--portal-accent);
   background:#ffffff08;
@@ -195,7 +202,7 @@
   display:flex;
   align-items:center;
   gap:15px;
-  margin-top:23px;
+  margin-top:17px;
 }
 .time-event-controls button{
   display:inline-flex;
@@ -240,6 +247,7 @@
   scrollbar-width:thin;
 }
 .time-rail-stop{
+  scroll-margin-top:100px;
   display:flex;
   flex:0 0 74px;
   align-items:center;

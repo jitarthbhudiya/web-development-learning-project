@@ -309,14 +309,17 @@ export default function WebTimePortal() {
   const activeMilestone = milestones[activeIndex];
 
   useEffect(() => {
-    const activeStop = railRef.current?.querySelector(".time-rail-stop.active");
-    if (activeStop) {
-      activeStop.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
+    const rail = railRef.current;
+    const activeStop = rail?.querySelector(".time-rail-stop.active");
+    if (!rail || !activeStop) return;
+
+    const railBounds = rail.getBoundingClientRect();
+    const stopBounds = activeStop.getBoundingClientRect();
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollTo({
+      left: rail.scrollLeft + stopBounds.left - railBounds.left - (rail.clientWidth - stopBounds.width) / 2,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   }, [activeIndex]);
 
   function selectMilestone(index) {
